@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4b36a"/><stop offset=".42" stop-color="#e98d62"/><stop offset=".8" stop-color="#8b6a78"/></linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3e2"/><stop offset="1" stop-color="#e2a98c"/></linearGradient>
+<linearGradient id="slope" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#7fa6b8"/><stop offset=".55" stop-color="#3d6a7b"/><stop offset="1" stop-color="#1c3a40"/></linearGradient>
+<linearGradient id="puff" x1="0" y1="0" x2=".25" y2="1"><stop offset=".25" stop-color="#fffaf2"/><stop offset="1" stop-color="#b3c8d6"/></linearGradient>
+<clipPath id="env"><rect x="-116" y="-79" width="232" height="158" rx="9"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#sky)"/>
+<circle cx="398" cy="110" r="40" fill="#fff0cf"/>
+<path d="M120 330 262 92 322 176 366 146 512 318V430H120Z" fill="#6d5f73"/>
+<path d="M262 92 322 176 296 206 274 184 236 232 214 172ZM366 146 420 210 386 224 350 190Z" fill="url(#lit)"/>
+<path d="M392 440l27-132 27 132zM436 460l24-96 24 96zM462 470l31-128 31 128z" fill="#1c3a40"/>
+<path d="M0 226 512 406V512H0Z" fill="url(#slope)"/>
+<path d="M0 226 512 406V422L0 242Z" fill="#fff3e2"/>
+<g fill="url(#puff)"><circle cx="20" cy="128" r="62"/><circle cx="92" cy="152" r="50"/><circle cx="10" cy="214" r="74"/><circle cx="78" cy="224" r="62"/><circle cx="134" cy="214" r="40"/><circle cx="46" cy="292" r="50"/><circle cx="116" cy="278" r="37"/><circle cx="160" cy="256" r="22"/></g>
+<g fill="#fffaf2"><circle cx="190" cy="196" r="11"/><circle cx="168" cy="160" r="7"/><circle cx="214" cy="172" r="5"/><circle cx="96" cy="336" r="9"/><circle cx="132" cy="352" r="5"/></g>
+<g transform="translate(284 304) rotate(19.400)">
+<path d="M-96 72H112L84 100H-114Z" fill="#0f2a31" opacity=".45"/>
+<g clip-path="url(#env)"><rect x="-116" y="-79" width="232" height="158" fill="#fbecd0"/>
+<path d="M-122 77-22 6M122 77 22 6" stroke="#d3b184" stroke-width="7" stroke-linecap="round"/>
+<path d="M-124-83H124L12 14Q0 24-12 14Z" fill="#fff7e6" stroke="#d3b184" stroke-width="7" stroke-linejoin="round"/></g>
+<circle cy="12" r="31" fill="#c9271d"/><circle cy="12" r="19" fill="none" stroke="#fbecd0" stroke-width="5"/>
+</g>
+</svg>
