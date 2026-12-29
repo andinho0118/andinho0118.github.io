@@ -117,6 +117,19 @@ input[type=range]::-moz-range-thumb{width:21px;height:29px;background:var(--sign
 </style>
 <section class="layer" id="menu" aria-label="Start">
 <div class="top"><h1>Lawinenpost</h1><p>Bring die Briefe ins Tal, bevor die Lawine dich einholt.</p></div>
+<style>
+/* start screen: the free space between title and buttons, on wide screens the right side */
+#menu{overflow-y:auto;touch-action:pan-y;pointer-events:auto}#menu .low{grid-row:3}
+#ad2{grid-row:2;margin:14px 0 18px;width:100%;max-width:420px}
+@media (min-width:1060px) and (min-height:561px){#ad2{position:absolute;top:calc(12px + var(--t));right:var(--r);width:420px;margin:0;height:calc(100% - 24px - var(--t) - var(--b));overflow-y:auto}}
+</style>
+<div id="ad2" class="adbox"><p>Anzeige</p><template>
+<ins class="adsbygoogle"
+     style="display:block; text-align:center;"
+     data-ad-layout="in-article"
+     data-ad-format="fluid"
+     data-ad-client="ca-pub-6960241732866883"
+     data-ad-slot="6460478742"></ins></template></div>
 <div class="low"><p id="best"></p><div class="start"><button class="sign" id="go" type="button">Losfahren</button><button class="flat" id="snd2" type="button" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L13 19V5L7.500 9.500z"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="m16.500 9.500 5 5m0-5-5 5"/></svg><span>Ton an</span></button></div>
 <div><div id="coats" role="group" aria-label="Farbe der Botin"></div><p id="coatinfo"></p></div>
 <div class="lev"><label for="lv1">Grafik-Level</label><output id="ln1" for="lv1"></output><input type="range" id="lv1" min="0" max="9" step="1" value="9"></div></div>
@@ -161,28 +174,32 @@ input[type=range]::-moz-range-thumb{width:21px;height:29px;background:var(--sign
 <style>
 /* the block sits above the result, so that no button moves when the advert arrives */
 #over{display:flex;flex-direction:column;gap:24px;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
-#ad{flex:none;margin:calc(12px + var(--t)) var(--r) 0 var(--l)}#ad p{font-size:14px;margin-bottom:4px;text-shadow:0 1px 8px rgb(18 34 40/.8)}
-#ad:not(:has(ins[data-ad-status=filled])) p{visibility:hidden}#ad:has(ins[data-ad-status=unfilled]){display:none}
+#ad{flex:none;pointer-events:auto;margin:calc(12px + var(--t)) var(--r) 0 var(--l)}.adbox p{font-size:14px;margin-bottom:4px;text-shadow:0 1px 8px rgb(18 34 40/.8)}
+.adbox:not(:has(ins[data-ad-status=filled])) p{visibility:hidden}.adbox:has(ins[data-ad-status=unfilled]){display:none}
 #over .sheet{position:relative;flex:none;margin-top:auto;max-height:none}
 body[data-s=run] .google-auto-placed,body[data-s=run] ins.adsbygoogle{display:none!important}
 @media (min-width:720px){#over{display:block;overflow:hidden}#over .sheet{position:absolute;margin:0;max-height:100%}#ad{position:absolute;top:0;right:var(--r);margin:calc(12px + var(--t)) 0 0;width:min(420px,calc(100% - 484px - var(--l) - var(--r)));max-height:calc(100% - 12px - var(--t));overflow-y:auto}}
 @media (min-width:720px) and (max-width:779px){#ad{display:none}}
 </style>
-<section class="layer" id="over" aria-label="Ergebnis"><div id="ad"><p>Anzeige</p>
+<section class="layer" id="over" aria-label="Ergebnis"><div id="ad" class="adbox"><p>Anzeige</p><template>
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-format="fluid"
      data-ad-layout-key="-f9+5v+4m-d8+7b"
      data-ad-client="ca-pub-6960241732866883"
-     data-ad-slot="4486884692"></ins></div><div class="sheet"><h2 id="oh">Eingeholt</h2><p id="ow"></p>
+     data-ad-slot="4486884692"></ins></template></div><div class="sheet"><h2 id="oh">Eingeholt</h2><p id="ow"></p>
 <dl><div><dt>Punkte</dt><dd id="osc">0</dd></div><div><dt>Bestwert</dt><dd id="obe">0</dd></div><div><dt>Briefe zugestellt</dt><dd id="ode">0</dd></div><div><dt>Briefe verloren</dt><dd id="olo">0</dd></div></dl>
 <button class="sign" id="again" type="button">Noch einmal</button><div class="row"><button class="flat" id="home" type="button">Zum Start</button><button class="flat" id="share" type="button">Teilen</button></div></div></section>
 <script>
-new MutationObserver((_, o) => {
-  if (document.body.dataset.s !== 'over' || document.querySelector('#ad ins').offsetWidth < 250) return;
-  o.disconnect();
+// a request always fills the first open block of the page, so a block only enters the page when its screen is open
+const ask = () => {
+  const s = document.body.dataset.s, box = document.getElementById(s === 'menu' ? 'ad2' : s === 'over' ? 'ad' : ''), t = box?.querySelector('template');
+  if (!t || box.offsetWidth < 250 || (s === 'menu' && box.offsetHeight < 150)) return;
+  t.replaceWith(t.content);
+  if (s === 'menu') box.style.minHeight = '330px'; // keeps the room free from the start, so that the buttons do not jump later
   (adsbygoogle = window.adsbygoogle || []).push({});
-}).observe(document.body, { attributes: true, attributeFilter: ['data-s'] });
+};
+new MutationObserver(ask).observe(document.body, { attributes: true, attributeFilter: ['data-s'] });
 </script>
 <script type="module" src="js/main.js"></script>
 </body>
