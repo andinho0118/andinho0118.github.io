@@ -74,6 +74,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 input[type=range]::-moz-range-thumb{width:21px;height:29px;background:var(--sign);border:3px solid var(--ink);border-radius:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6960241732866883"
+     crossorigin="anonymous"></script>
 </head>
 <body data-s="load">
 <canvas id="view" aria-label="Spielbild: Abfahrt durch die verschneiten Alpen"></canvas>
@@ -156,9 +158,32 @@ input[type=range]::-moz-range-thumb{width:21px;height:29px;background:var(--sign
 <div class="lev"><label for="lv2">Grafik-Level</label><output id="ln2" for="lv2"></output><input type="range" id="lv2" min="0" max="9" step="1" value="9"></div>
 <div class="row"><button class="flat" id="bench" type="button">Bildrate jedes Levels messen</button></div><ul id="rates" hidden></ul><p>Zuletzt: <span id="fps">60 Bilder/s</span></p>
 </div></section>
-<section class="layer" id="over" aria-label="Ergebnis"><div class="sheet"><h2 id="oh">Eingeholt</h2><p id="ow"></p>
+<style>
+/* the block sits above the result, so that no button moves when the advert arrives */
+#over{display:flex;flex-direction:column;gap:24px;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
+#ad{flex:none;margin:calc(12px + var(--t)) var(--r) 0 var(--l)}#ad p{font-size:14px;margin-bottom:4px;text-shadow:0 1px 8px rgb(18 34 40/.8)}
+#ad:not(:has(ins[data-ad-status=filled])) p{visibility:hidden}#ad:has(ins[data-ad-status=unfilled]){display:none}
+#over .sheet{position:relative;flex:none;margin-top:auto;max-height:none}
+body[data-s=run] .google-auto-placed,body[data-s=run] ins.adsbygoogle{display:none!important}
+@media (min-width:720px){#over{display:block;overflow:hidden}#over .sheet{position:absolute;margin:0;max-height:100%}#ad{position:absolute;top:0;right:var(--r);margin:calc(12px + var(--t)) 0 0;width:min(420px,calc(100% - 484px - var(--l) - var(--r)));max-height:calc(100% - 12px - var(--t));overflow-y:auto}}
+@media (min-width:720px) and (max-width:779px){#ad{display:none}}
+</style>
+<section class="layer" id="over" aria-label="Ergebnis"><div id="ad"><p>Anzeige</p>
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-format="fluid"
+     data-ad-layout-key="-f9+5v+4m-d8+7b"
+     data-ad-client="ca-pub-6960241732866883"
+     data-ad-slot="4486884692"></ins></div><div class="sheet"><h2 id="oh">Eingeholt</h2><p id="ow"></p>
 <dl><div><dt>Punkte</dt><dd id="osc">0</dd></div><div><dt>Bestwert</dt><dd id="obe">0</dd></div><div><dt>Briefe zugestellt</dt><dd id="ode">0</dd></div><div><dt>Briefe verloren</dt><dd id="olo">0</dd></div></dl>
 <button class="sign" id="again" type="button">Noch einmal</button><div class="row"><button class="flat" id="home" type="button">Zum Start</button><button class="flat" id="share" type="button">Teilen</button></div></div></section>
+<script>
+new MutationObserver((_, o) => {
+  if (document.body.dataset.s !== 'over' || document.querySelector('#ad ins').offsetWidth < 250) return;
+  o.disconnect();
+  (adsbygoogle = window.adsbygoogle || []).push({});
+}).observe(document.body, { attributes: true, attributeFilter: ['data-s'] });
+</script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
